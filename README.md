@@ -25,7 +25,7 @@ While `artwork` and `playUrl` are null, the page shows the coming-soon artwork a
 - `dist/site-ui.js` and `dist/theme.js`: shared theme controls.
 - `dist/privacy/index.html` and `dist/privacy.css`: policy and matching page chrome.
 
-Career history is based on the résumé supplied by Vikas. The privacy-policy article, existing store links and Apple editorial labels are preserved. Public contact remains vikaspawargames@gmail.com.
+Career history is based on the résumé supplied by Vikas. The privacy-policy article, existing store links and Apple editorial labels are preserved. Public contact remains pawar.vikas036@gmail.com.
 
 Advertising text is served from `dist/ads.txt` and `dist/app-ads.txt`. Update the CAS portion of both from its official provider list while retaining the separate publisher entries.
 
