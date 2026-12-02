@@ -57,3 +57,6 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .player-identity h2{font-family:"Fredoka Title",var(--sans);font-weight:600;letter-spacing:.1px;font-size:27px;line-height:1.1}
 @media(max-width:700px){.player-identity h2{font-size:23px}}
 @media(max-width:360px){.player-identity h2{font-size:21px}}
+
+/* Labelled theme switch: green means dark mode is on. */
+.header .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;height:44px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink)}.theme-label{font-family:var(--sans);font-size:13px;font-weight:500;line-height:1.4}.theme-track{display:block;position:relative;width:42px;height:24px;border-radius:20px;background:#c9cbd0;box-shadow:inset 0 0 0 1px #0000000a;transition:background .18s}.theme-thumb{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s}.theme-toggle[aria-checked="true"] .theme-track{background:#25a65a}.theme-toggle[aria-checked="true"] .theme-thumb{transform:translateX(18px)}
