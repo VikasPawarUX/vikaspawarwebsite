@@ -11,3 +11,18 @@
 html[data-theme="dark"] .feature-topline{background:var(--surface)}html[data-theme="dark"] .feature-art{background:#252521}html[data-theme="dark"] .alongside{background:transparent;border-color:var(--line)}html[data-theme="dark"] .highlight{background:none}
 @media(max-width:700px){.wrap{width:calc(100% - 40px)}.intro h1{font-size:30px}.intro-lead{font-size:22px}.intro-description{font-size:20px}.section-title h2{font-size:25px}.section-intro{font-size:19px}.content-section{padding-top:48px}.game-card h3{font-size:18px;min-height:45px}.game-card p{font-size:16px}.note-header>span{font-size:9px}.recognition>span{font-size:9px}.art-message h2{font-size:35px}.career-description{font-size:19px}.contact h2{font-size:34px}}
 @media(max-width:420px){.project-grid{grid-template-columns:1fr}.game-card{padding:24px}.game-card h3,.game-card p,.recognition{min-height:0}.game-card h3{font-size:22px}.game-card p{font-size:18px}.note-header>span,.recognition>span{font-size:11px}.recognition{font-size:13px}}
+
+/* Pastel paper notes, with a small strip of translucent tape. */
+.project-grid{gap:28px 24px;margin-top:36px;padding:8px 4px 12px}
+.game-card:nth-child(n){--note-ink:#272727;background:#fff2a0;color:var(--note-ink);transform:rotate(-1.2deg);border-radius:3px;padding:30px 24px 24px;box-shadow:0 14px 13px -10px #0004,0 3px 5px #00000008}
+.game-card:nth-child(2){background:#f9d2e0;transform:rotate(1deg)}
+.game-card:nth-child(3){background:#cee3ff;transform:rotate(.7deg)}
+.game-card:nth-child(4){background:#dfedc9;transform:rotate(-.8deg)}
+.game-card:before{content:"";position:absolute;width:82px;height:22px;top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg);background:#ffffff75;pointer-events:none}
+.game-card:nth-child(even):before{transform:translateX(-50%) rotate(3deg)}
+.game-card:hover{transform:translateY(-3px) rotate(0);box-shadow:0 17px 16px -10px #0004}
+.game-card p{color:#56554c}.game-card .recognition{color:#294bc6;font-size:13px;font-weight:500}.game-card .recognition>span{color:#4e5366;font-size:11px;letter-spacing:.4px}.game-card .note-header>span{color:#69665e;font-size:11px}.game-card .note-header img{filter:none;opacity:1}
+.ux-feature>img{object-fit:contain;border-radius:0;filter:none;width:25px;height:38px}
+html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-theme="dark"] .game-card:nth-child(2){background:#f9d2e0}html[data-theme="dark"] .game-card:nth-child(3){background:#cee3ff}html[data-theme="dark"] .game-card:nth-child(4){background:#dfedc9}html[data-theme="dark"] .game-card p{color:#56554c}html[data-theme="dark"] .game-card .recognition{color:#294bc6}
+@media(max-width:700px){.project-grid{gap:25px 18px}.game-card:nth-child(n){padding:29px 19px 23px}.game-card .recognition{font-size:12px}.game-card .recognition>span,.game-card .note-header>span{font-size:10px}.ux-feature>img{width:21px;height:32px}}
+@media(max-width:420px){.project-grid{padding-inline:5px;gap:28px}.game-card:nth-child(n){padding:31px 24px 25px}.game-card .recognition{font-size:13px}.game-card .recognition>span,.game-card .note-header>span{font-size:11px}}
