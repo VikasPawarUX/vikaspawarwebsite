@@ -52,3 +52,8 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 
 /* Keep the original game artwork vivid and shelf controls clear. */
 .game-row img{filter:none;opacity:1}html:not([data-theme="dark"]) .summary-state{color:#000}
+
+/* Rounded game lettering, inspired by the Poki title treatment. */
+.player-identity h2{font-family:"Fredoka Title",var(--sans);font-weight:600;letter-spacing:.1px;font-size:27px;line-height:1.1}
+@media(max-width:700px){.player-identity h2{font-size:23px}}
+@media(max-width:360px){.player-identity h2{font-size:21px}}
