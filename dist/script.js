@@ -16,8 +16,6 @@ fetch('/games.json').then(response => { if (!response.ok) throw new Error('Unabl
 document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('[data-filter]').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); }); render(button.dataset.filter);
 }));
-function openGameShelf() { if (location.hash === '#games') document.querySelector('.game-archive').open = true; }
-openGameShelf(); window.addEventListener('hashchange', openGameShelf);
 const clock = document.getElementById('singapore-time');
 function updateClock() { if (clock) { clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); clock.dateTime = new Date().toISOString(); } }
 updateClock(); setInterval(updateClock, 60000);
