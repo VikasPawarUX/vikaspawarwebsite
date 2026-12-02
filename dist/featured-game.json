@@ -1,8 +1,8 @@
 {
-  "title": "The next little adventure.",
-  "description": "Something new is on the way.",
-  "status": "Coming soon",
-  "artwork": null,
-  "artworkAlt": "",
+  "title": "Play my latest creation",
+  "description": "Fix It Up!",
+  "status": "Built with Three.js",
+  "artwork": "/assets/fix-it-up.jpg",
+  "artworkAlt": "Fix It Up! game artwork with a handheld console, cassette player, toy car and camera on a wooden workbench.",
   "playUrl": null
 }
