@@ -19,11 +19,6 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
 const clock = document.getElementById('singapore-time');
 function updateClock() { if (clock) { clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); clock.dateTime = new Date().toISOString(); } }
 updateClock(); setInterval(updateClock, 60000);
-const copyButton = document.querySelector('.copy-email');
-copyButton?.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(copyButton.dataset.email); copyButton.textContent = 'Copied!'; document.getElementById('copy-status').textContent = 'Email address copied'; setTimeout(() => { copyButton.textContent = 'Copy email'; }, 1800); }
-  catch { document.getElementById('copy-status').textContent = 'Please copy the email address shown below.'; copyButton.textContent = 'Email shown below'; }
-});
 fetch('/featured-game.json').then(r => { if (!r.ok) throw new Error('Feature configuration unavailable'); return r.json(); }).then(feature => {
   if (feature.description) document.getElementById('feature-description').textContent = feature.description;
   if (feature.status) document.getElementById('feature-status').textContent = feature.status;
