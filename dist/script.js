@@ -62,14 +62,47 @@ fetch('/featured-game.json').then(response => {
     pauseButton.setAttribute('aria-label', paused ? 'Resume automatic game rotation' : 'Pause automatic game rotation');
     pauseButton.innerHTML = paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m8 5 11 7-11 7Z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
   }
+  let transition = null;
+  function finishTransition() {
+    if (!transition) return;
+    transition.animations.forEach(animation => animation.cancel());
+    transition.ghost.remove();
+    transition = null;
+  }
+  async function reveal(game, direction) {
+    if (reducedMotion.matches) { apply(game); return; }
+    const ghost = art.cloneNode(false);
+    ghost.alt = '';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.transform = getComputedStyle(art).transform;
+    ghost.style.pointerEvents = 'none';
+    ghost.style.zIndex = '1';
+    frame.append(ghost);
+    apply(game);
+    const base = getComputedStyle(art).transform;
+    const options = { duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)' };
+    const animations = [
+      ghost.animate([{opacity:1}, {opacity:0}], options),
+      art.animate([{opacity:0, transform:'translateX(' + (direction * 14) + 'px) ' + base}, {opacity:1, transform:base}], options),
+      document.querySelector('.player-identity').animate([{opacity:.55, transform:'translateY(3px)'}, {opacity:1, transform:'translateY(0)'}], {duration:300, easing:'ease-out'})
+    ];
+    const active = {ghost, animations};
+    transition = active;
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    if (transition === active) finishTransition();
+  }
   async function advance(direction, manual) {
+    clearTimeout(timer);
+    finishTransition();
     requestedIndex = (requestedIndex + direction + games.length) % games.length;
     const game = games[requestedIndex];
     const current = ++request;
     if (game.id === selected) { schedule(); return; }
     const next = new Image();
     next.src = game.artwork;
-    try { await next.decode(); } catch {
+    const icon = new Image();
+    icon.src = game.icon;
+    try { await Promise.all([next.decode(), icon.decode()]); } catch {
       if (current === request && manual) document.getElementById('featured-status').textContent = 'Unable to load this game artwork. Please try again.';
       schedule();
       return;
@@ -80,7 +113,8 @@ fetch('/featured-game.json').then(response => {
       schedule();
       return;
     }
-    apply(game);
+    await reveal(game, direction);
+    if (current !== request) return;
     if (manual) document.getElementById('featured-status').textContent = game.title + ' selected';
     schedule();
   }
