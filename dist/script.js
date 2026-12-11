@@ -46,19 +46,49 @@ fetch('/featured-game.json').then(response => {
   const initial = games.find(game => game.id === selected) || games[0];
   apply(initial);
   let requestedIndex = games.findIndex(game => game.id === initial.id);
-  buttons.forEach(button => button.addEventListener('click', async () => {
-    requestedIndex = (requestedIndex + Number(button.dataset.gameDirection) + games.length) % games.length;
+  const player = document.querySelector('.poki-player');
+  const pauseButton = document.querySelector('.game-autoplay');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  let timer;
+  function shouldPause() {
+    return paused || document.hidden || player.matches(':hover') || player.contains(document.activeElement);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (games.length > 1 && !shouldPause()) timer = setTimeout(() => advance(1, false), 2000);
+  }
+  function syncPauseButton() {
+    pauseButton.setAttribute('aria-label', paused ? 'Resume automatic game rotation' : 'Pause automatic game rotation');
+    pauseButton.innerHTML = paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m8 5 11 7-11 7Z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+  }
+  async function advance(direction, manual) {
+    requestedIndex = (requestedIndex + direction + games.length) % games.length;
     const game = games[requestedIndex];
     const current = ++request;
-    if (game.id === selected) return;
+    if (game.id === selected) { schedule(); return; }
     const next = new Image();
     next.src = game.artwork;
     try { await next.decode(); } catch {
-      if (current === request) document.getElementById('featured-status').textContent = 'Unable to load this game artwork. Please try again.';
+      if (current === request && manual) document.getElementById('featured-status').textContent = 'Unable to load this game artwork. Please try again.';
+      schedule();
       return;
     }
     if (current !== request) return;
+    if (!manual && shouldPause()) {
+      requestedIndex = games.findIndex(item => item.id === selected);
+      schedule();
+      return;
+    }
     apply(game);
-    document.getElementById('featured-status').textContent = game.title + ' selected';
-  }));
+    if (manual) document.getElementById('featured-status').textContent = game.title + ' selected';
+    schedule();
+  }
+  buttons.forEach(button => button.addEventListener('click', () => advance(Number(button.dataset.gameDirection), true)));
+  ['pointerenter', 'pointerleave', 'focusin', 'focusout'].forEach(event => player.addEventListener(event, schedule));
+  document.addEventListener('visibilitychange', schedule);
+  pauseButton.addEventListener('click', () => { paused = !paused; syncPauseButton(); schedule(); });
+  reducedMotion.addEventListener('change', event => { paused = event.matches; syncPauseButton(); schedule(); });
+  syncPauseButton();
+  schedule();
 }).catch(() => {});
