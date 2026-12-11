@@ -27,7 +27,7 @@ fetch('/featured-game.json').then(response => {
   const games = config.games || [config];
   const art = document.querySelector('#feature-art img');
   const frame = document.getElementById('feature-art');
-  const buttons = [...document.querySelectorAll('[data-featured-game]')];
+  const buttons = [...document.querySelectorAll('[data-game-direction]')];
   let request = 0;
   let selected = config.defaultGame || games[0].id;
   function apply(game) {
@@ -41,14 +41,14 @@ fetch('/featured-game.json').then(response => {
     document.getElementById('feature-description').textContent = game.description;
     document.getElementById('feature-status').textContent = game.status || 'On';
     document.getElementById('feature-play').href = url.href;
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.featuredGame === game.id)));
     selected = game.id;
   }
   const initial = games.find(game => game.id === selected) || games[0];
   apply(initial);
+  let requestedIndex = games.findIndex(game => game.id === initial.id);
   buttons.forEach(button => button.addEventListener('click', async () => {
-    const game = games.find(item => item.id === button.dataset.featuredGame);
-    if (!game) return;
+    requestedIndex = (requestedIndex + Number(button.dataset.gameDirection) + games.length) % games.length;
+    const game = games[requestedIndex];
     const current = ++request;
     if (game.id === selected) return;
     const next = new Image();
