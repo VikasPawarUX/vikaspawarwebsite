@@ -1,8 +1,27 @@
 {
-  "title": "Fix It Up!",
-  "description": "by Vikas Pawar",
-  "status": "On",
-  "artwork": "/assets/fix-it-up.jpg",
-  "artworkAlt": "Fix It Up! game artwork with a handheld console, cassette player, toy car and camera on a wooden workbench.",
-  "playUrl": "https://poki.com/en/g/fix-it-up"
+  "defaultGame": "pencil-out",
+  "games": [
+    {
+      "id": "pencil-out",
+      "title": "Pencil Out!",
+      "description": "by Vikas Pawar",
+      "status": "On",
+      "artwork": "/assets/pencil-out.jpg",
+      "artworkAlt": "Pencil Out! puzzle game with colourful smiling pencils on a wooden desk.",
+      "icon": "/assets/pencil-out-icon.png",
+      "artworkZoom": 1,
+      "playUrl": "https://poki.com/en/preview/e97d96ba-ff73-47b1-838e-820d7fe48316/4455d89f-5df7-487b-beb2-7820500d6427"
+    },
+    {
+      "title": "Fix It Up!",
+      "description": "by Vikas Pawar",
+      "status": "On",
+      "artwork": "/assets/fix-it-up.jpg",
+      "artworkAlt": "Fix It Up! game artwork with a handheld console, cassette player, toy car and camera on a wooden workbench.",
+      "playUrl": "https://poki.com/en/g/fix-it-up",
+      "id": "fix-it-up",
+      "icon": "/assets/fix-it-up-icon.png?v=3",
+      "artworkZoom": 1.11
+    }
+  ]
 }

@@ -72,3 +72,7 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 
 /* Stretch the case study link across its card; keep store links independent. */
 .ux-feature{isolation:isolate;cursor:pointer}.ux-feature .case-study-link:after{content:"";position:absolute;inset:0;z-index:1}.ux-feature .jio-store-links{position:relative;z-index:2;width:fit-content}.ux-feature:hover .case-study-link{text-decoration:underline;text-underline-offset:4px}.ux-feature:focus-within{border-color:var(--muted)}.ux-feature .case-study-link:focus-visible:after{outline:2px solid var(--ink);outline-offset:5px}
+
+/* Two games share one fixed-height feature frame. */
+.poki-player .feature-art>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transform:scale(var(--art-zoom,1))}.featured-selector{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 14px;background:#fff}.featured-selector button{border:1px solid #e5e9ed;border-radius:20px;background:#fff;color:#617084;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1.4;padding:8px 15px;min-height:36px;transition:background .15s,color .15s}.featured-selector button[aria-pressed="true"]{background:#092944;border-color:#092944;color:#fff}.featured-selector button:hover{border-color:#092944}.featured-selector button:focus-visible{outline-color:#009cff}.player-identity h2{white-space:nowrap}
+@media(max-width:700px){.featured-selector{padding-bottom:12px}.featured-selector button{font-size:12px;padding:7px 13px}}

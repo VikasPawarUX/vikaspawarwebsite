@@ -19,10 +19,46 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
 const clock = document.getElementById('singapore-time');
 function updateClock() { if (clock) { clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); clock.dateTime = new Date().toISOString(); } }
 updateClock(); setInterval(updateClock, 60000);
-fetch('/featured-game.json').then(r => { if (!r.ok) throw new Error('Feature configuration unavailable'); return r.json(); }).then(feature => {
-  if (feature.description) document.getElementById('feature-description').textContent = feature.description;
-  if (feature.status) document.getElementById('feature-status').textContent = feature.status;
-  if (feature.title && feature.title !== document.getElementById('feature-title').innerText.replace(/\s+/g, ' ').trim()) document.getElementById('feature-title').textContent = feature.title;
-  if (feature.artwork) { const artUrl = new URL(feature.artwork, location.origin); if (artUrl.origin === location.origin || artUrl.protocol === 'https:') { const img = document.getElementById('feature-art').querySelector('img') || document.createElement('img'); img.alt = feature.artworkAlt || feature.title || ''; img.src = artUrl.href; img.addEventListener('load', () => { document.getElementById('feature-art').classList.add('has-artwork'); }, {once:true}); document.getElementById('feature-art').append(img); } }
-  if (feature.playUrl) { const url = new URL(feature.playUrl, location.origin); if (url.protocol === 'https:' || url.origin === location.origin) { const button = document.getElementById('feature-play'); const link = document.createElement('a'); link.id = 'feature-play'; link.className = button.className; link.href = url.href; link.append(...Array.from(button.childNodes, node => node.cloneNode(true))); if (url.origin !== location.origin) { link.target = '_blank'; link.rel = 'noopener noreferrer'; } button.replaceWith(link); } }
+// Swap complete game details together after the next artwork is ready.
+fetch('/featured-game.json').then(response => {
+  if (!response.ok) throw new Error('Featured games unavailable');
+  return response.json();
+}).then(config => {
+  const games = config.games || [config];
+  const art = document.querySelector('#feature-art img');
+  const frame = document.getElementById('feature-art');
+  const buttons = [...document.querySelectorAll('[data-featured-game]')];
+  let request = 0;
+  let selected = config.defaultGame || games[0].id;
+  function apply(game) {
+    const url = new URL(game.playUrl, location.origin);
+    if (url.protocol !== 'https:' && url.origin !== location.origin) return;
+    art.src = game.artwork;
+    art.alt = game.artworkAlt || game.title;
+    frame.style.setProperty('--art-zoom', String(game.artworkZoom || 1));
+    document.querySelector('.player-thumbnail').src = game.icon;
+    document.getElementById('feature-title').textContent = game.title;
+    document.getElementById('feature-description').textContent = game.description;
+    document.getElementById('feature-status').textContent = game.status || 'On';
+    document.getElementById('feature-play').href = url.href;
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.featuredGame === game.id)));
+    selected = game.id;
+  }
+  const initial = games.find(game => game.id === selected) || games[0];
+  apply(initial);
+  buttons.forEach(button => button.addEventListener('click', async () => {
+    const game = games.find(item => item.id === button.dataset.featuredGame);
+    if (!game) return;
+    const current = ++request;
+    if (game.id === selected) return;
+    const next = new Image();
+    next.src = game.artwork;
+    try { await next.decode(); } catch {
+      if (current === request) document.getElementById('featured-status').textContent = 'Unable to load this game artwork. Please try again.';
+      return;
+    }
+    if (current !== request) return;
+    apply(game);
+    document.getElementById('featured-status').textContent = game.title + ' selected';
+  }));
 }).catch(() => {});
