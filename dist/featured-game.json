@@ -11,17 +11,6 @@
       "id": "fix-it-up",
       "icon": "/assets/fix-it-up-icon.png?v=3",
       "artworkZoom": 1.11
-    },
-    {
-      "id": "pencil-out",
-      "title": "Pencil Out!",
-      "description": "by Vikas Pawar",
-      "status": "On",
-      "artwork": "/assets/pencil-out.jpg?v=2",
-      "artworkAlt": "Pencil Out! puzzle game with colourful smiling pencils on a wooden desk.",
-      "icon": "/assets/pencil-out-icon.png",
-      "artworkZoom": 1,
-      "playUrl": "https://poki.com/en/preview/e97d96ba-ff73-47b1-838e-820d7fe48316/4455d89f-5df7-487b-beb2-7820500d6427"
     }
   ]
 }
