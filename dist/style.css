@@ -88,3 +88,7 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .ux-feature:hover .case-study-link{text-decoration:none}
 .jio-store-links a{text-decoration:none}
 .jio-store-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.ux-feature .case-study-link{transition:color .2s,border-color .2s}
+.ux-feature .case-study-link strong:after{content:" \2197";display:inline-block;margin-left:2px;transition:transform .2s}
+.ux-feature:hover .case-study-link,.ux-feature .case-study-link:focus-visible{color:var(--ink);border-bottom-color:currentColor}
+.ux-feature:hover .case-study-link strong:after{transform:translate(2px,-2px)}
