@@ -82,3 +82,5 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 @media(max-width:700px){.game-nav{width:32px;height:32px;padding:6px}.game-nav-prev{left:8px}.game-nav-next{right:8px}.game-nav svg{width:18px;height:18px}}
 
 .game-autoplay{position:absolute;z-index:2;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;padding:6px;border:0;border-radius:50%;background:#fffffff0;color:#092944;box-shadow:0 2px 8px #0002}.game-autoplay svg{width:18px;height:18px}.game-autoplay:hover{background:#fff}
+
+#work .game-feature{margin-top:28px}
