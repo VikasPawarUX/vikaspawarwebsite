@@ -84,3 +84,7 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .game-autoplay{position:absolute;z-index:2;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;padding:6px;border:0;border-radius:50%;background:#fffffff0;color:#092944;box-shadow:0 2px 8px #0002}.game-autoplay svg{width:18px;height:18px}.game-autoplay:hover{background:#fff}
 
 #work .game-feature{margin-top:28px}
+.ux-feature,.ux-feature:focus-within{border:0;padding-top:18px;padding-bottom:0}
+.ux-feature:hover .case-study-link{text-decoration:none}
+.jio-store-links a{text-decoration:none}
+.jio-store-links a:hover{text-decoration:underline;text-underline-offset:4px}
