@@ -103,4 +103,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .ux-feature .jio-store-links{display:inline-flex;vertical-align:baseline;margin:0 0 0 24px;padding-left:24px;border-left:1px solid var(--line);line-height:1.2}
 @media(max-width:700px){.ux-feature .jio-store-links{margin-left:16px;padding-left:16px;gap:16px}}
 .education .nafa-logo{display:inline-block;width:33px;height:9px;margin-right:8px;vertical-align:-.5px;background:var(--muted);-webkit-mask:url(/assets/nafa-logo.png) left center/contain no-repeat;mask:url(/assets/nafa-logo.png) left center/contain no-repeat}
-.jhpiego-feature p{max-width:31em;text-wrap:balance}
+.ux-feature p{max-width:31em;text-wrap:balance}
