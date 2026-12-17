@@ -106,3 +106,15 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .ux-feature p{max-width:31em;text-wrap:balance}
 .ux-feature>img[src*="jhpiego-logo"]{border-radius:50%;box-shadow:0 0 0 1px var(--line)}
 .work-group{display:flex;align-items:center;gap:14px;margin:8px 0 0}.work-group .mono{display:block;margin:0;font-size:10px;letter-spacing:2px;color:var(--muted);white-space:nowrap}.work-group:after{content:"";flex:1;height:1px;background:var(--line)}.work-group-games{margin-top:72px}#work .work-group+.ux-feature{margin-top:0;padding-top:20px}@media(max-width:700px){.work-group-games{margin-top:52px}#work .work-group+.ux-feature{padding-top:16px}}
+/* Shared colour + type language: text uses only --ink / --muted, labels share one style. */
+.location time,footer,.career-date,.career-context,.education .mono,.section-title>.mono,.browser-feature .mono,.art-message>.mono,.summary-state,html:not([data-theme="dark"]) .summary-state{color:var(--muted)}
+.mono,.ux-feature .mono,.education .mono,.section-title>.mono,.work-group .mono{font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:1px;text-transform:uppercase}
+.work-group .mono{color:var(--ink);font-weight:500}
+.career-date{font-family:var(--sans);font-size:11px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.career-description{font-size:17px;line-height:1.65;color:var(--muted)}
+.ux-feature .case-study-link,.ux-feature .case-study-link strong{color:var(--ink);font-weight:600}
+.quiet-link{text-decoration-color:var(--line)}
+.copy-email,.contact-actions>a:last-child{border-bottom-color:var(--line)}
+.quiet-link:hover{text-decoration-color:currentColor}
+.intro-description{color:var(--muted)}.intro-description .highlight{color:var(--ink)}
+@media(max-width:700px){.career-description{font-size:16px}}
