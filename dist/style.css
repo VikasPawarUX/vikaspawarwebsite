@@ -91,7 +91,7 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .ux-feature .case-study-link{transition:color .2s,border-color .2s}
 .ux-feature:hover .case-study-link,.ux-feature .case-study-link:focus-visible{color:var(--ink);border-bottom-color:currentColor}
 @media(max-width:700px){#work .game-feature{margin-top:40px}}
-.top-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(30,30,25,.04),0 18px 40px -22px rgba(30,40,80,.28)}
+.top-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .jhpiego-feature{margin-top:44px;cursor:auto}
 .ux-feature>img.jhpiego-logo{width:25px;height:25px;object-fit:cover;border-radius:6px;margin-top:7px}
 .jhpiego-feature p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s}
@@ -100,3 +100,6 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 @media(max-width:700px){.jhpiego-feature{margin-top:32px}.ux-feature>img.jhpiego-logo{width:21px;height:21px;border-radius:5px}.top-banner img{border-radius:10px}}
 #work .poki-feature+.game-feature{margin-top:22px}
 @media(max-width:700px){#work .poki-feature+.game-feature{margin-top:18px}}
+.ux-feature .jio-store-links{display:inline-flex;vertical-align:baseline;margin:0 0 0 24px;padding-left:24px;border-left:1px solid var(--line);line-height:1.2}
+@media(max-width:700px){.ux-feature .jio-store-links{margin-left:16px;padding-left:16px;gap:16px}}
+.education .nafa-logo{display:inline-block;width:33px;height:9px;margin-right:8px;vertical-align:-.5px;background:var(--muted);-webkit-mask:url(/assets/nafa-logo.png) left center/contain no-repeat;mask:url(/assets/nafa-logo.png) left center/contain no-repeat}
