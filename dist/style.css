@@ -105,3 +105,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .education .nafa-logo{display:inline-block;width:33px;height:9px;margin-right:8px;vertical-align:-.5px;background:var(--muted);-webkit-mask:url(/assets/nafa-logo.png) left center/contain no-repeat;mask:url(/assets/nafa-logo.png) left center/contain no-repeat}
 .ux-feature p{max-width:31em;text-wrap:balance}
 .ux-feature>img[src*="jhpiego-logo"]{border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.work-group{display:flex;align-items:center;gap:14px;margin:8px 0 0}.work-group .mono{display:block;margin:0;font-size:10px;letter-spacing:2px;color:var(--muted);white-space:nowrap}.work-group:after{content:"";flex:1;height:1px;background:var(--line)}.work-group-games{margin-top:72px}#work .work-group+.ux-feature{margin-top:0;padding-top:20px}@media(max-width:700px){.work-group-games{margin-top:52px}#work .work-group+.ux-feature{padding-top:16px}}
