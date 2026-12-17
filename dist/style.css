@@ -91,3 +91,12 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .ux-feature .case-study-link{transition:color .2s,border-color .2s}
 .ux-feature:hover .case-study-link,.ux-feature .case-study-link:focus-visible{color:var(--ink);border-bottom-color:currentColor}
 @media(max-width:700px){#work .game-feature{margin-top:40px}}
+.top-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(30,30,25,.04),0 18px 40px -22px rgba(30,40,80,.28)}
+.jhpiego-feature{margin-top:44px;cursor:auto}
+.ux-feature>img.jhpiego-logo{width:25px;height:25px;object-fit:cover;border-radius:6px;margin-top:7px}
+.jhpiego-feature p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s}
+.jhpiego-feature p a:hover{text-decoration-color:currentColor}
+.top-banner{margin:8px 0 0}
+@media(max-width:700px){.jhpiego-feature{margin-top:32px}.ux-feature>img.jhpiego-logo{width:21px;height:21px;border-radius:5px}.top-banner img{border-radius:10px}}
+#work .poki-feature+.game-feature{margin-top:22px}
+@media(max-width:700px){#work .poki-feature+.game-feature{margin-top:18px}}
