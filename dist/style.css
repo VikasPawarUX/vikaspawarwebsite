@@ -118,3 +118,5 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .quiet-link:hover{text-decoration-color:currentColor}
 .intro-description{color:var(--muted)}.intro-description .highlight{color:var(--ink)}
 @media(max-width:700px){.career-description{font-size:16px}}
+.ux-feature .feature-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0;font-family:var(--sans)}.ux-feature .feature-tags li{font-size:11px;line-height:1.5;color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:20px;padding:2px 9px;white-space:nowrap}.jhpiego-feature .feature-tags{margin-bottom:4px}
+.top-banner{margin-top:22px;transform:rotate(1deg);transform-origin:center}@media(max-width:700px){.top-banner{margin-top:18px;transform:rotate(.7deg)}}
