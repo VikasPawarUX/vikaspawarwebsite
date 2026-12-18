@@ -30,7 +30,7 @@
 html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
 .proto-change svg{width:14px;height:14px}
 .proto-desc{font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--muted);margin:14px 0 0;max-width:440px}
-.cs-footnote{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1060px;margin:36px auto 0;padding-top:22px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+.cs-footnote{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1060px;margin:28px auto 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
 .cs-footnote svg{width:16px;height:16px;flex:none}
 .proto-stage{position:relative;height:min(640px,76vh);min-height:420px;background:#236a86;overflow:hidden;border-radius:12px}
 .proto-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
@@ -60,7 +60,7 @@ html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
   .cs-protos{grid-template-columns:1fr;grid-template-rows:none;width:calc(100% - 40px);max-width:680px}
   .proto{grid-row:auto;display:flex;flex-direction:column}
   .cs-compare>.wrap{max-width:680px}
-  .cs-footnote{max-width:680px;justify-content:flex-start;text-align:left;align-items:flex-start}
+  .cs-footnote{max-width:680px;align-items:flex-start}
   .cs-protos .proto:not(.selected){display:none}
 }
 
