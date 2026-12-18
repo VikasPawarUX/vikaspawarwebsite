@@ -134,3 +134,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 @media(max-width:700px){.process-steps{grid-template-columns:1fr;gap:30px}.process-steps>li{padding-right:0}.process-steps ul{font-size:16px}#indie .game-feature+.mobile-games-feature{margin-top:44px}}
 .ai-feature+.ux-feature{margin-top:24px}
 .process-steps ul li{line-height:1.45;margin-bottom:7px}
+.ux-feature>img[src*="msd-icon"]{border-radius:50%;box-shadow:0 0 0 1px var(--line)}
