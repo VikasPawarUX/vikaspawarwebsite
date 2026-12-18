@@ -12,6 +12,15 @@
 .cs-lead{font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--muted);margin:0 0 20px;max-width:600px}
 .cs-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0;font-family:var(--sans);font-size:13px;line-height:1.5}
 .cs-meta div{display:flex;gap:8px}
+/* the homepage banner's "On Poki · Play Now" group, reused as is */
+.cs-end-row{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:34px}
+.cs-end-row .cs-footnote{margin:0;flex:0 1 380px;align-items:flex-start}
+.cs-end-row .cs-footnote svg{margin-top:1px}
+.cs-play{margin-left:auto}
+@media(max-width:700px){.cs-play{flex-direction:row;gap:12px;margin-left:0}.cs-end-row{flex-direction:column;align-items:flex-start}.cs-end-row .cs-footnote{flex:none}}
+/* on the dark page (the homepage banner keeps a white bar) the navy Poki mark turns light */
+html[data-theme="dark"] .cs-play .player-platform{color:var(--muted)}
+html[data-theme="dark"] .cs-play .player-platform img{filter:brightness(0) invert(.92)}
 .cs-meta dt{color:var(--muted)}
 .cs-meta dd{margin:0;color:var(--ink);font-weight:500}
 
@@ -23,7 +32,7 @@
 .proto{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
 /* title and metric above each prototype */
 .proto-head{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:24px}
-.proto-head h3{font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.4px;line-height:1.25;margin:0 0 10px}
+.proto-head h3{font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:-.5px;line-height:1.25;color:var(--ink);margin:0 0 10px}
 .proto-metric{display:flex;flex-direction:column-reverse;gap:4px;margin:0}
 .proto-metric dd{margin:0;font-family:var(--sans);font-size:44px;font-weight:700;letter-spacing:-1.6px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .proto-metric dt{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--muted)}
@@ -31,7 +40,7 @@
 html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
 .proto-change svg{width:14px;height:14px}
 .proto-desc{font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--muted);margin:14px 0 0;max-width:440px}
-.cs-footnote{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1060px;margin:28px auto 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+.cs-footnote{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:34px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);text-align:left}
 .cs-footnote svg{width:16px;height:16px;flex:none}
 .proto-stage{position:relative;height:min(640px,76vh);min-height:420px;background:#236a86;overflow:hidden;border-radius:12px}
 .proto-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
@@ -60,9 +69,9 @@ html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
   .cs-segment button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
   .cs-protos{grid-template-columns:1fr;grid-template-rows:none;width:calc(100% - 40px);max-width:680px}
   .proto{grid-row:auto;display:flex;flex-direction:column}
-  .cs-top,.cs-footnote{width:calc(100% - 40px)}
+  .cs-top{width:calc(100% - 40px)}
   .cs-top{max-width:680px}
-  .cs-footnote{max-width:680px;align-items:flex-start}
+  .cs-footnote{align-items:flex-start}
   .cs-protos .proto:not(.selected){display:none}
 }
 
@@ -72,8 +81,8 @@ html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
 .cs-decisions h3{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.3;margin:0 0 8px}
 .cs-decisions p{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--muted);margin:0}
 .cs-close{padding-bottom:70px}
-.cs-close p{font-family:var(--serif);font-size:22px;line-height:1.55;margin:0 0 18px;max-width:640px}
-.cs-close .cs-back{margin-top:22px}
+.cs-close p:not(.cs-footnote){font-family:var(--serif);font-size:22px;line-height:1.55;margin:0 0 18px;max-width:640px}
+.cs-close .cs-back{margin-top:40px}
 @media(max-width:700px){
   .cs-top .cs-back{margin-bottom:22px}
   .cs-top h1{font-size:32px;letter-spacing:-1px}
@@ -83,10 +92,9 @@ html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
   .cs-note{font-size:16px}
   .cs-compare{padding-top:22px}
   .proto-head{margin-bottom:18px}
-  .proto-head h3{font-size:21px}
   .proto-metric dd{font-size:36px;letter-spacing:-1.2px}
   .proto-stage{height:min(560px,72svh);min-height:380px}
   .cs-section{padding-top:64px}
   .cs-decisions{grid-template-columns:1fr;gap:26px}
-  .cs-close p{font-size:19px}
+  .cs-close p:not(.cs-footnote){font-size:19px}
 }
