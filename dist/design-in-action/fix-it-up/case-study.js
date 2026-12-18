@@ -76,7 +76,7 @@
     if (e.data.fixItUp === 'ready') { S.get(el).ready = true; status(el, 'In progress'); }
     else if (e.data.fixItUp === 'done') {
       el.classList.add('done');
-      status(el, 'Task complete ✓');
+      $(el, '.proto-status').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 12.3 2.6 2.6 5-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Complete';
       $(el, '.proto-restart').lastChild.textContent = 'Try again';
     } else if (e.data.fixItUp === 'active') {
       if (S.get(el).paused) resume(el); else if (active !== el) focusOn(el);
