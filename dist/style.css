@@ -143,3 +143,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .process-steps ul{list-style:none;margin:0;padding:0;font-family:var(--serif);font-size:17px;line-height:1.75;color:var(--muted)}
 .process-steps ul li{line-height:1.45;margin-bottom:7px}
 @media(max-width:700px){.process-steps{grid-template-columns:1fr;gap:30px}.process-steps>li{padding-right:0}.process-steps ul{font-size:16px}}
+.icon-pair{display:flex;flex:none;align-self:flex-start;margin-top:7px}.icon-pair img{width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}.icon-pair img:first-child{position:relative;z-index:1;box-shadow:0 0 0 1px var(--line),0 0 0 3px var(--paper)}.icon-pair img+img{margin-left:-9px}@media(max-width:700px){.icon-pair img{width:21px;height:21px}.icon-pair img+img{margin-left:-7px}}
