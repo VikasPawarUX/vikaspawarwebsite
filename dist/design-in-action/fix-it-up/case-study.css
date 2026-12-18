@@ -139,3 +139,5 @@ html[data-theme="dark"] .g-strip-old{box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
   .cs-decisions{grid-template-columns:1fr;gap:26px}
   .cs-close p:not(.cs-footnote){font-size:19px}
 }
+/* closing statement: the four steps after the colon a touch smaller */
+.cs-approach-steps{display:block;margin-top:4px;font-size:.86em;line-height:1.5;color:var(--muted)}
