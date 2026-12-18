@@ -166,3 +166,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .site-logo{display:block;width:24px;height:24px;margin-right:auto;color:var(--ink)}.site-logo svg{display:block;width:100%;height:100%;fill:currentColor;overflow:visible}
 .site-logo .logo-back{transform-box:view-box;transform-origin:374.6px 394.4px}
 .dia-text p{max-width:none;text-wrap:balance}
+.dia-cta{margin-top:10px}
