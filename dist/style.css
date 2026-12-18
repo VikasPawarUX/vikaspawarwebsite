@@ -83,14 +83,14 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 
 .game-autoplay{position:absolute;z-index:2;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;padding:6px;border:0;border-radius:50%;background:#fffffff0;color:#092944;box-shadow:0 2px 8px #0002}.game-autoplay svg{width:18px;height:18px}.game-autoplay:hover{background:#fff}
 
-:is(#work,#indie) .game-feature{margin-top:52px}
+:is(#work,#indie,#design-in-action) .game-feature{margin-top:52px}
 .ux-feature,.ux-feature:focus-within{border:0;padding-top:26px;padding-bottom:0}
 .ux-feature:hover .case-study-link{text-decoration:none}
 .jio-store-links a{text-decoration:none}
 .jio-store-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .ux-feature .case-study-link{transition:color .2s,border-color .2s}
 .ux-feature:hover .case-study-link,.ux-feature .case-study-link:focus-visible{color:var(--ink);border-bottom-color:currentColor}
-@media(max-width:700px){:is(#work,#indie) .game-feature{margin-top:40px}}
+@media(max-width:700px){:is(#work,#indie,#design-in-action) .game-feature{margin-top:40px}}
 .top-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .jhpiego-feature{margin-top:44px;cursor:auto}
 .ux-feature>img.jhpiego-logo{width:25px;height:25px;object-fit:cover;border-radius:6px;margin-top:7px}
@@ -98,8 +98,8 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .jhpiego-feature p a:hover{text-decoration-color:currentColor}
 .top-banner{margin:8px 0 0}
 @media(max-width:700px){.jhpiego-feature{margin-top:32px}.ux-feature>img.jhpiego-logo{width:21px;height:21px;border-radius:5px}.top-banner img{border-radius:10px}}
-:is(#work,#indie) .poki-feature+.game-feature{margin-top:22px}
-@media(max-width:700px){:is(#work,#indie) .poki-feature+.game-feature{margin-top:18px}}
+:is(#work,#indie,#design-in-action) .poki-feature+.game-feature{margin-top:22px}
+@media(max-width:700px){:is(#work,#indie,#design-in-action) .poki-feature+.game-feature{margin-top:18px}}
 .ux-feature .jio-store-links{display:inline-flex;vertical-align:baseline;margin:0 0 0 24px;padding-left:24px;border-left:1px solid var(--line);line-height:1.2}
 @media(max-width:700px){.ux-feature .jio-store-links{margin-left:16px;padding-left:16px;gap:16px}}
 .education .nafa-logo{display:inline-block;width:33px;height:9px;margin-right:8px;vertical-align:-.5px;background:var(--muted);-webkit-mask:url(/assets/nafa-logo.png) left center/contain no-repeat;mask:url(/assets/nafa-logo.png) left center/contain no-repeat}
@@ -120,7 +120,7 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 @media(max-width:700px){.career-description{font-size:16px}}
 .ux-feature .feature-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0;font-family:var(--sans)}.ux-feature .feature-tags li{font-size:11px;line-height:1.5;color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:20px;padding:2px 9px;white-space:nowrap}.jhpiego-feature .feature-tags{margin-bottom:4px}
 .top-banner{margin-top:22px;transform:rotate(1deg);transform-origin:center}@media(max-width:700px){.top-banner{margin-top:18px;transform:rotate(.7deg)}}
-:is(#work,#indie) .ux-feature h3{margin-top:0}
+:is(#work,#indie,#design-in-action) .ux-feature h3{margin-top:0}
 /* Homepage structure: intro paragraphs, section openers, process section. */
 #indie .game-feature+.mobile-games-feature{margin-top:56px}
 .ai-feature+.ux-feature{margin-top:24px}
@@ -128,13 +128,13 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .ux-feature>img[src*="flutter-icon"]{border-radius:50%;box-shadow:0 0 0 1px var(--line)}
 @media(max-width:700px){#indie .game-feature+.mobile-games-feature{margin-top:44px}}
 /* Show more, explain less: projects open straight under the heading, titles lead, artwork gets room. */
-#work .section-title+.ux-feature,#indie .section-title+.ux-feature{margin-top:0;padding-top:6px}
-#work .ux-feature h3,#indie .ux-feature h3{font-size:23px;line-height:1.25;letter-spacing:-.5px;margin-bottom:8px}
-#work .ux-feature p,#indie .ux-feature p{margin-bottom:14px}
+#work .section-title+.ux-feature,:is(#indie,#design-in-action) .section-title+.ux-feature{margin-top:0;padding-top:6px}
+#work .ux-feature h3,:is(#indie,#design-in-action) .ux-feature h3{font-size:23px;line-height:1.25;letter-spacing:-.5px;margin-bottom:8px}
+#work .ux-feature p,:is(#indie,#design-in-action) .ux-feature p{margin-bottom:14px}
 .content-section{padding-top:88px}
-#work .top-banner,#indie .poki-player{margin-top:28px}
+#work .top-banner,:is(#indie,#design-in-action) .poki-player{margin-top:28px}
 #indie .game-feature+.mobile-games-feature{margin-top:72px}
-@media(max-width:700px){#work .ux-feature h3,#indie .ux-feature h3{font-size:23px}.content-section{padding-top:64px}#work .top-banner,#indie .poki-player{margin-top:22px}#indie .game-feature+.mobile-games-feature{margin-top:52px}}
+@media(max-width:700px){#work .ux-feature h3,:is(#indie,#design-in-action) .ux-feature h3{font-size:23px}.content-section{padding-top:64px}#work .top-banner,:is(#indie,#design-in-action) .poki-player{margin-top:22px}#indie .game-feature+.mobile-games-feature{margin-top:52px}}
 .process-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .process-steps>li{position:relative;padding:24px 24px 0 0;border-top:1px solid var(--line)}
 .process-steps>li:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
@@ -157,3 +157,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 /* Design in Action, inside the Fix It Up! project: an editorial follow-on to the banner, not a card */.dia-inline{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"text stats" "cta stats";gap:0 40px;align-items:start;margin-top:40px}.dia-text h3{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:-.3px;line-height:1.3;color:var(--ink);margin:0 0 8px}.dia-text p{font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:400px}.dia-text{grid-area:text}.dia-cta{grid-area:cta;justify-self:start;align-self:start}.dia-stats{grid-area:stats;display:flex;flex-direction:column;gap:14px;margin:4px 0 0;min-width:190px}.dia-stats div{display:flex;flex-direction:column;gap:2px}.dia-stats dd{margin:0;font-family:var(--sans);font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.dia-stats dt{font-family:var(--sans);font-size:12px;line-height:1.4;color:var(--muted)}@media(max-width:700px){.dia-inline{grid-template-columns:1fr;grid-template-areas:"text" "stats" "cta";gap:0;margin-top:34px}.dia-text h3{font-size:19px}.dia-stats{flex-direction:row;gap:28px;min-width:0;margin:4px 0 18px}.dia-stats dd{font-size:23px}}
 /* Design in Action CTA: same filled pill as the contact Email button */.dia-cta{display:inline-flex;align-items:center;gap:8px;margin-top:2px;background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:24px;min-height:46px;font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s}.dia-cta strong{font-weight:600}.dia-cta .meta-icon{width:15px;height:15px;fill:currentColor}.dia-cta:hover{background:var(--accent);color:#fff;text-decoration:none;transform:translateY(-1px)}html[data-theme="dark"] .dia-cta:hover{background:#d7d4c9;color:#242424}
 /* JioTV: View case study styled like its App Store / Google Play links, no divider between them */.ux-feature .case-study-link,.ux-feature .case-study-link strong{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);line-height:1.2}.ux-feature .case-study-link strong{border-bottom:0;padding-bottom:0}.ux-feature:hover .case-study-link,.ux-feature:hover .case-study-link strong,.ux-feature .case-study-link:focus-visible,.ux-feature .case-study-link:focus-visible strong{color:var(--ink)}.ux-feature:hover .case-study-link strong,.ux-feature .case-study-link:focus-visible strong{text-decoration:underline;text-underline-offset:4px;text-decoration-color:currentColor}.ux-feature .jio-store-links{margin-left:20px;padding-left:0;border-left:0}@media(max-width:700px){.ux-feature .jio-store-links{margin-left:0}.ux-feature .case-study-link{display:none}}
+/* hero shortcut to the Design in Action section: desktop and tablet only */@media(max-width:700px){.intro-meta a.meta-link.meta-link-dia{display:none}}
