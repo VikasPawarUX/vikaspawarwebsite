@@ -84,6 +84,8 @@ html[data-theme="dark"] .proto.done .proto-status{background:#26312a;border-colo
 .cs-decisions h3{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.3;margin:0 0 8px}
 .cs-decisions p{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--muted);margin:0}
 .cs-close{padding-bottom:70px}
+.cs-graph{margin:0 0 40px}
+.cs-graph img{display:block;width:100%;height:auto;border-radius:12px}
 .cs-close p:not(.cs-footnote){font-family:var(--serif);font-size:22px;line-height:1.55;margin:0 0 18px;max-width:640px}
 .cs-close .cs-back{margin-top:40px}
 @media(max-width:700px){
