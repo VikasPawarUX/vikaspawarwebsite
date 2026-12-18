@@ -17,6 +17,18 @@ Edit `dist/featured-game.json` to configure the reserved top feature:
 
 While `artwork` and `playUrl` are null, the page shows the coming-soon artwork area and a disabled Play Now button. Adding a play URL activates the CTA. Add final artwork to `dist/assets/` and update both values when the game is ready.
 
+## Design in Action: Fix It Up! case study
+
+`dist/design-in-action/fix-it-up/` holds the case study page (`index.html`, `case-study.css`, `case-study.js`, `media/`) and two playable Pocket Console prototypes built from the Fix It Up! game's Git history:
+
+- `original/`: the first commit, `a520814` (1 Dec 2026).
+- `refined/`: commit `f5457a0` (15 Dec 2026).
+- `shared/`: three.js and fonts used by both.
+
+Rebuild the prototypes with `python3 tools/fix-it-up-prototypes/build.py`. It needs the game at `../fix-it-up`, reads each version with `git archive`, and never changes the game's folder or history. The script's header lists the small prototype patch. Each prototype loads only when its Try button is pressed. A prototype is paused while it is off screen or the other one is in use.
+
+For local preview of both prototypes, run `python3 tools/serve.py 4174`. Python's default `http.server` drops connections when about 50 modules are requested at once.
+
 ## Content and shared UI
 
 - `dist/index.html`: introduction, selected projects, career timeline and contact.

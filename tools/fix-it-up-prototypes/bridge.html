@@ -1,0 +1,60 @@
+<!-- prototype bridge (added for the portfolio case study; not part of the game) -->
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<style>
+/* only the repair: the bench's menus stay out of sight, and the game's own splash stays up until the console is on the mat */
+#home, #hud, #settings, #refix, #accent { display: none !important; }
+body:not(.proto-live) #loading.hidden { display: flex !important; }
+body:not(.proto-live) #loading .retry, body:not(.proto-live) #retry { display: none !important; }
+/* a scroll wheel over the prototype scrolls the page around it (the repair itself never uses the wheel) */
+html, body { overscroll-behavior: auto !important; }
+</style>
+<script>
+(function () {
+  var raf = window.requestAnimationFrame.bind(window), held = [], paused = false;
+  // a paused prototype draws nothing: the game's frame loop simply waits until it is resumed
+  window.requestAnimationFrame = function (cb) { if (paused) { held.push(cb); return 0; } return raf(cb); };
+  var tell = function (type) { try { parent.postMessage({ fixItUp: type, version: document.documentElement.dataset.version }, location.origin); } catch (e) {} };
+  var audio = function () { return import('./src/audio.js').then(function (m) { return m.audio; }).catch(function () {}); };
+  window.__proto = {
+    booted: function () {
+      var seen = function () {
+        if (document.body.dataset.mode !== 'play') return false;
+        document.body.classList.add('proto-live'); tell('ready'); return true;
+      };
+      if (!seen()) new MutationObserver(function (_, o) { if (seen()) o.disconnect(); }).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+    },
+    // the console is repaired: the prototype stops on the game's "Fixed!" moment
+    finished: function () { tell('done'); return true; },
+    pause: function (on) {
+      if (on === paused) return;
+      paused = on;
+      audio().then(function (a) { a && a.setPaused(on); });
+      if (!on) {
+        // the game measures each frame from the last one: a long pause must not count as one slow frame
+        document.dispatchEvent(new Event('visibilitychange'));
+        var q = held; held = []; q.forEach(function (cb) { raf(cb); });
+      }
+    },
+    // before a restart or when the page leaves: give the GPU and sound back at once
+    dispose: function () {
+      paused = true; held = [];
+      audio().then(function (a) { try { a && a.ctx && a.ctx.close(); } catch (e) {} });
+      var c = document.getElementById('c'), gl = c && (c.getContext('webgl2') || c.getContext('webgl'));
+      var ext = gl && gl.getExtension('WEBGL_lose_context');
+      if (ext) ext.loseContext();
+    },
+  };
+  var v = /\/(original|refined)\//.exec(location.pathname);
+  document.documentElement.dataset.version = v ? v[1] : '';
+  // the page that hosts it pauses it when it scrolls away or the other one is played
+  addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data.fixItUpCtl !== 'string') return;
+    if (e.data.fixItUpCtl === 'pause') window.__proto.pause(true);
+    else if (e.data.fixItUpCtl === 'resume') window.__proto.pause(false);
+    else if (e.data.fixItUpCtl === 'dispose') window.__proto.dispose();
+  });
+  // a touch inside the prototype tells the page this one is in use
+  addEventListener('pointerdown', function () { tell('active'); }, true);
+})();
+</script>

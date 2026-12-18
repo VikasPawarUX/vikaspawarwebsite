@@ -1,0 +1,50 @@
+{
+  "ui": {
+    "settings": "Settings",
+    "music": "Music",
+    "sounds": "Sounds",
+    "language": "Language",
+    "done": "Done",
+    "refix": "Refix",
+    "tapToFix": "Tap to Fix",
+    "tapToOpen": "Tap to Open",
+    "fixed": "Fixed!",
+    "bestWith": "Best with",
+    "headphones": "headphones",
+    "home": "Home"
+  },
+  "objects": {
+    "console": { "name": "Pocket Console", "note": "Remember when two AA batteries meant hours of adventure?" },
+    "cassette": { "name": "Cassette Player", "note": "When making a playlist meant recording your favourite songs onto a tape." },
+    "rc": { "name": "RC Car", "note": "Every driveway was a racetrack, and the fun only ended when the batteries ran out." },
+    "robot": { "name": "Retro Robot", "note": "Before robots needed batteries, a little twist of a key brought them to life." },
+    "camera": { "name": "Instant Camera", "note": "Back when every photograph was a little surprise." },
+    "hairdryer": { "name": "Hair Dryer", "note": "Back when getting ready for a special occasion began with the hum of a hair dryer." },
+    "record": { "name": "Record Player", "note": "A little crackle before the music made everything feel special." },
+    "radio": { "name": "Retro Radio", "note": "Finding your favourite station was part of the fun." },
+    "clock": { "name": "Alarm Clock", "note": "Before smartphones, mornings began with a mechanical ring." },
+    "musicbox": { "name": "Music Box", "note": "A tiny melody that could bring back a thousand memories." },
+    "phone": { "name": "Vintage Telephone", "note": "When calling a friend meant remembering their phone number." },
+    "sewing": { "name": "Sewing Machine", "note": "Every little stitch held a memory, from mended clothes to handmade treasures." },
+    "arcade": { "name": "Arcade Machine", "note": "One more coin. One more chance to beat the high score." },
+    "fan": { "name": "Retro Electric Fan", "note": "We talked into the fan to hear our voices wobble." },
+    "boombox": { "name": "Retro Boombox", "note": "Before wireless speakers, we carried our favourite songs wherever we went." },
+    "vcr": { "name": "VCR", "note": "Movie nights meant rewinding tapes and gathering around the TV." },
+    "television": { "name": "CRT Television", "note": "Saturday cartoons looked best when we sat on the carpet." },
+    "projector": { "name": "Film Projector", "note": "Before home videos went digital, our favourite memories flickered through a projector." },
+    "computer": { "name": "Retro Desktop Computer", "note": "The floppy drive whirred before our very first game." },
+    "typewriter": { "name": "Mechanical Typewriter", "note": "You could hear a letter being written from the next room." },
+    "letter": { "name": "For You", "note": "A little envelope left on the bench, for whoever fixed everything." }
+  },
+  "letter": {
+    "envelope": "For You",
+    "greet": "Dear Fixer,",
+    "paras": [
+      "I’m a UX designer based in Singapore who loves fixing things.",
+      "I created this little game to celebrate the joy of repairing old treasures and bringing forgotten memories back to life.",
+      "Thank you for spending a little of your time in my workshop."
+    ],
+    "close": "Keep fixing things!",
+    "sign": "— Vikas"
+  }
+}
