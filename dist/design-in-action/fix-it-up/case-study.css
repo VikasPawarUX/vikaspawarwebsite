@@ -84,8 +84,44 @@ html[data-theme="dark"] .proto.done .proto-status{background:#26312a;border-colo
 .cs-decisions h3{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.3;margin:0 0 8px}
 .cs-decisions p{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--muted);margin:0}
 .cs-close{padding-bottom:70px}
-.cs-graph{margin:0 0 40px}
-.cs-graph img{display:block;width:100%;height:auto;border-radius:12px}
+/* session duration graphic, drawn in HTML/SVG so it follows light and dark mode; sizes scale with its width (cqw) */
+.cs-graph{margin:0 0 40px;container-type:inline-size}
+.g{--g-card:#fff;--g-text:#1f2633;--g-soft:#8a8f9a;--g-faint:#e9ebf0;--g-blue:#3d8fe6;--g-green:#37a24f;--g-teal:#2ab3a4;--g-shadow:0 1.6cqw 4cqw rgba(30,40,70,.10),0 .3cqw .8cqw rgba(30,40,70,.06);
+  position:relative;aspect-ratio:1400/700;font-family:var(--sans);color:var(--g-text)}
+html[data-theme="dark"] .g{--g-card:#2a2a26;--g-text:#ecebe4;--g-soft:#a4a39b;--g-faint:#3a3a35;--g-blue:#7fb2f0;--g-green:#86cf92;--g-teal:#6ad3c6;--g-shadow:0 1.6cqw 4cqw rgba(0,0,0,.35),0 .3cqw .8cqw rgba(0,0,0,.25)}
+
+.g-back{position:absolute;left:3.2%;top:10%;width:82.5%;height:70%;background:var(--g-card);border-radius:2.4cqw;box-shadow:var(--g-shadow);rotate:-1.4deg;opacity:.92}
+.g-rows{position:absolute;left:3%;top:47%;width:40%;display:grid;gap:3cqw}
+.g-row{display:flex;align-items:center;gap:4cqw;padding-bottom:1.4cqw;border-bottom:1px solid var(--g-faint)}
+.g-dots{width:3.4cqw;height:.55cqw;background:radial-gradient(circle,var(--g-soft) 45%,transparent 50%) 0 0/1.15cqw 100% repeat-x;opacity:.8}
+.g-dash{width:.9cqw;height:.45cqw;border-radius:1cqw;background:var(--g-soft);opacity:.8}
+.g-bar{width:7cqw;height:.45cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--g-blue) 0 40%,transparent 40% 46%,var(--g-blue) 46% 62%,var(--g-faint) 62%)}
+.g-bar2{width:4cqw;height:.45cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--g-blue) 0 65%,var(--g-faint) 65%)}
+.g-strip{position:absolute;left:5%;top:11%;width:81%;height:13.5%;display:flex;align-items:center;padding:0 2.4cqw;box-sizing:border-box;background:var(--g-card);border-radius:2.2cqw;box-shadow:var(--g-shadow);rotate:-1.4deg;font-size:1.45cqw;white-space:nowrap}
+.g-strip-old{top:26.5%;opacity:.5;box-shadow:0 .6cqw 1.6cqw rgba(30,40,70,.06)}
+html[data-theme="dark"] .g-strip-old{box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
+.g-strip>*{position:absolute;top:50%;translate:0 -50%}
+.g-date{left:3%}
+.g-done{left:24%;display:flex;align-items:center;gap:.9cqw;padding-bottom:.4cqw;border-bottom:.2cqw dotted var(--g-soft)}
+.g-done i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:var(--g-teal)}
+.g-ver{left:39.4%;color:var(--g-blue)}
+.g-n{left:50%}
+.g-time{left:63%}
+.g-thumb{left:77.5%;width:2.4cqw;color:var(--g-teal)}
+.g-chart-btn{left:86.5%;width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--g-faint);display:grid;place-items:center;color:var(--g-text)}
+.g-chart-btn svg{width:2cqw}
+.g-chev{left:95%;width:1.9cqw;color:var(--g-soft)}
+.g-arrow{position:absolute;inset:0;width:100%;height:100%;color:var(--g-green);pointer-events:none}
+.g-front{position:absolute;left:30%;top:43%;width:63%;height:49%;background:var(--g-card);border-radius:3cqw;box-shadow:var(--g-shadow),0 0 0 1px var(--g-faint);overflow:hidden}
+.g-m1{position:absolute;left:5.6%;top:17%}
+.g-m2{position:absolute;left:58.5%;top:9%;padding-left:0}
+.g-front:before{content:"";position:absolute;left:53%;top:20%;height:38%;width:1px;background:var(--g-faint)}
+.g-big{display:flex;align-items:center;gap:1.3cqw;font-size:5.5cqw;font-weight:700;letter-spacing:-.25cqw;line-height:1}
+.g-to{width:4.4cqw;color:var(--g-soft)}
+.g-new{color:var(--g-green)}
+.g-lbl{margin-top:1.4cqw;font-size:2.15cqw;line-height:1.25;color:var(--g-soft);letter-spacing:.02cqw}
+.g-area{position:absolute;left:0;bottom:0;width:100%;height:42%;color:var(--g-green)}
+.g-pt{position:absolute;width:1.2cqw;height:1.2cqw;margin:-.6cqw 0 0 -.6cqw;border-radius:50%;background:var(--g-green);box-shadow:0 0 0 .3cqw var(--g-card)}
 .cs-close p:not(.cs-footnote){font-family:var(--serif);font-size:22px;line-height:1.55;margin:0 0 18px;max-width:640px}
 .cs-close .cs-back{margin-top:40px}
 @media(max-width:700px){
