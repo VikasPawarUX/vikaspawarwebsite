@@ -2,12 +2,15 @@
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cs-back{display:inline-flex;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
 .cs-back:hover,.cs-back:focus-visible{color:var(--ink)}
-.cs-hero{padding-top:30px}
-.cs-hero .cs-back{margin-bottom:44px}
-.cs-hero .eyebrow{display:block;font-size:11px;letter-spacing:1px;color:var(--muted)}
-.cs-hero h1{font-family:var(--sans);font-size:46px;font-weight:700;letter-spacing:-1.6px;line-height:1.1;margin:14px 0 16px}
-.cs-lead{font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--muted);margin:0 0 24px;max-width:600px}
-.cs-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 30px;font-family:var(--sans);font-size:13px;line-height:1.5}
+/* top of the page: back link, label and heading share the prototypes' width and left edge */
+.cs-compare{padding-top:30px}
+.cs-top{max-width:1060px;margin-bottom:26px}
+.cs-top .cs-back{margin-bottom:28px}
+.cs-top h1{font-family:var(--sans);font-size:40px;font-weight:700;letter-spacing:-1.4px;line-height:1.1;margin:0 0 8px}
+/* the design story, after the prototypes */
+.cs-story .cs-lead{margin-top:6px}
+.cs-lead{font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--muted);margin:0 0 20px;max-width:600px}
+.cs-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0;font-family:var(--sans);font-size:13px;line-height:1.5}
 .cs-meta div{display:flex;gap:8px}
 .cs-meta dt{color:var(--muted)}
 .cs-meta dd{margin:0;color:var(--ink);font-weight:500}
@@ -16,8 +19,6 @@
 .cs-note{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--muted);margin:0;max-width:620px}
 
 /* the two playable prototypes */
-.cs-compare{padding-top:80px}
-.cs-compare>.wrap{max-width:1060px;margin-bottom:30px}
 .cs-protos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;column-gap:32px;width:calc(100% - 48px);max-width:1060px;margin-inline:auto}
 .proto{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
 /* title and metric above each prototype */
@@ -59,7 +60,8 @@ html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
   .cs-segment button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
   .cs-protos{grid-template-columns:1fr;grid-template-rows:none;width:calc(100% - 40px);max-width:680px}
   .proto{grid-row:auto;display:flex;flex-direction:column}
-  .cs-compare>.wrap{max-width:680px}
+  .cs-top,.cs-footnote{width:calc(100% - 40px)}
+  .cs-top{max-width:680px}
   .cs-footnote{max-width:680px;align-items:flex-start}
   .cs-protos .proto:not(.selected){display:none}
 }
@@ -73,12 +75,13 @@ html[data-theme="dark"] .proto-change{color:#9fd2ae;background:#22362a}
 .cs-close p{font-family:var(--serif);font-size:22px;line-height:1.55;margin:0 0 18px;max-width:640px}
 .cs-close .cs-back{margin-top:22px}
 @media(max-width:700px){
-  .cs-hero .cs-back{margin-bottom:30px}
-  .cs-hero h1{font-size:36px;letter-spacing:-1.2px}
+  .cs-top .cs-back{margin-bottom:22px}
+  .cs-top h1{font-size:32px;letter-spacing:-1px}
+  .cs-top{margin-bottom:20px}
   .cs-lead{font-size:18px}
   .cs-h2{font-size:24px}
   .cs-note{font-size:16px}
-  .cs-compare{padding-top:60px}
+  .cs-compare{padding-top:22px}
   .proto-head{margin-bottom:18px}
   .proto-head h3{font-size:21px}
   .proto-metric dd{font-size:36px;letter-spacing:-1.2px}
