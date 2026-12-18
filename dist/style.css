@@ -83,14 +83,14 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 
 .game-autoplay{position:absolute;z-index:2;right:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;padding:6px;border:0;border-radius:50%;background:#fffffff0;color:#092944;box-shadow:0 2px 8px #0002}.game-autoplay svg{width:18px;height:18px}.game-autoplay:hover{background:#fff}
 
-#work .game-feature{margin-top:52px}
+:is(#work,#indie) .game-feature{margin-top:52px}
 .ux-feature,.ux-feature:focus-within{border:0;padding-top:26px;padding-bottom:0}
 .ux-feature:hover .case-study-link{text-decoration:none}
 .jio-store-links a{text-decoration:none}
 .jio-store-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .ux-feature .case-study-link{transition:color .2s,border-color .2s}
 .ux-feature:hover .case-study-link,.ux-feature .case-study-link:focus-visible{color:var(--ink);border-bottom-color:currentColor}
-@media(max-width:700px){#work .game-feature{margin-top:40px}}
+@media(max-width:700px){:is(#work,#indie) .game-feature{margin-top:40px}}
 .top-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .jhpiego-feature{margin-top:44px;cursor:auto}
 .ux-feature>img.jhpiego-logo{width:25px;height:25px;object-fit:cover;border-radius:6px;margin-top:7px}
@@ -98,8 +98,8 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .jhpiego-feature p a:hover{text-decoration-color:currentColor}
 .top-banner{margin:8px 0 0}
 @media(max-width:700px){.jhpiego-feature{margin-top:32px}.ux-feature>img.jhpiego-logo{width:21px;height:21px;border-radius:5px}.top-banner img{border-radius:10px}}
-#work .poki-feature+.game-feature{margin-top:22px}
-@media(max-width:700px){#work .poki-feature+.game-feature{margin-top:18px}}
+:is(#work,#indie) .poki-feature+.game-feature{margin-top:22px}
+@media(max-width:700px){:is(#work,#indie) .poki-feature+.game-feature{margin-top:18px}}
 .ux-feature .jio-store-links{display:inline-flex;vertical-align:baseline;margin:0 0 0 24px;padding-left:24px;border-left:1px solid var(--line);line-height:1.2}
 @media(max-width:700px){.ux-feature .jio-store-links{margin-left:16px;padding-left:16px;gap:16px}}
 .education .nafa-logo{display:inline-block;width:33px;height:9px;margin-right:8px;vertical-align:-.5px;background:var(--muted);-webkit-mask:url(/assets/nafa-logo.png) left center/contain no-repeat;mask:url(/assets/nafa-logo.png) left center/contain no-repeat}
@@ -120,4 +120,17 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 @media(max-width:700px){.career-description{font-size:16px}}
 .ux-feature .feature-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0;font-family:var(--sans)}.ux-feature .feature-tags li{font-size:11px;line-height:1.5;color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:20px;padding:2px 9px;white-space:nowrap}.jhpiego-feature .feature-tags{margin-bottom:4px}
 .top-banner{margin-top:22px;transform:rotate(1deg);transform-origin:center}@media(max-width:700px){.top-banner{margin-top:18px;transform:rotate(.7deg)}}
-#work .ux-feature h3{margin-top:0}
+:is(#work,#indie) .ux-feature h3{margin-top:0}
+/* Homepage structure: intro paragraphs, section openers, process section. */
+.intro-description:has(+.intro-description){margin-bottom:14px}
+#work .section-intro+.ux-feature,#indie .section-intro+.ux-feature{margin-top:0;padding-top:4px}
+#indie .game-feature+.mobile-games-feature{margin-top:56px}
+.process-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.process-steps>li{position:relative;padding:24px 24px 0 0;border-top:1px solid var(--line)}
+.process-steps>li:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.process-num{display:block;font:400 10px/1 var(--sans);letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+.process-steps h3{font:600 20px/1.3 var(--sans);letter-spacing:-.4px;color:var(--ink);margin:0 0 12px}
+.process-steps ul{list-style:none;margin:0;padding:0;font-family:var(--serif);font-size:17px;line-height:1.75;color:var(--muted)}
+@media(max-width:700px){.process-steps{grid-template-columns:1fr;gap:30px}.process-steps>li{padding-right:0}.process-steps ul{font-size:16px}#indie .game-feature+.mobile-games-feature{margin-top:44px}}
+.ai-feature+.ux-feature{margin-top:24px}
+.process-steps ul li{line-height:1.45;margin-bottom:7px}
