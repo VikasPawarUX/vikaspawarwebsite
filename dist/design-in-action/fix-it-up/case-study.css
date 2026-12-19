@@ -7,9 +7,6 @@
 .cs-top{max-width:1060px;margin-bottom:26px}
 .cs-top .cs-back{margin-bottom:28px}
 .cs-top h1{font-family:var(--sans);font-size:40px;font-weight:700;letter-spacing:-1.4px;line-height:1.1;margin:0 0 8px}
-/* the design story, after the prototypes */
-.cs-story .cs-lead{margin-top:6px}
-.cs-lead{font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--muted);margin:0 0 20px;max-width:600px}
 .cs-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0;font-family:var(--sans);font-size:13px;line-height:1.5}
 .cs-meta div{display:flex;gap:8px}
 /* the homepage banner's "On Poki · Play Now" group, reused as is */
@@ -128,7 +125,6 @@ html[data-theme="dark"] .g-strip-old{box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
   .cs-top .cs-back{margin-bottom:22px}
   .cs-top h1{font-size:32px;letter-spacing:-1px}
   .cs-top{margin-bottom:20px}
-  .cs-lead{font-size:18px}
   .cs-h2{font-size:24px}
   .cs-note{font-size:16px}
   .cs-compare{padding-top:22px}
@@ -141,3 +137,17 @@ html[data-theme="dark"] .g-strip-old{box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
 }
 /* closing statement: the four steps after the colon a touch smaller */
 .cs-approach-steps{display:block;margin-top:4px;font-size:.86em;line-height:1.5;color:var(--muted)}
+/* product banner: beside the title over the Refined column; below the note on small screens */
+.cs-product{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;margin-top:18px;padding:10px 20px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.cs-product img{flex:none;width:52px;height:52px;border-radius:11px}
+.cs-product .cs-meta{flex-direction:column;flex-wrap:nowrap;gap:3px;font-size:14px;line-height:1.45}
+.cs-product .cs-meta div{gap:6px}
+.cs-product .cs-meta dt{white-space:nowrap}
+.cs-product .cs-meta dt:after{content:":"}
+@media(min-width:940px){
+  .cs-top{display:grid;grid-template-columns:minmax(max-content,1fr) 1fr;column-gap:32px;margin-bottom:40px}
+  .cs-top .cs-back{grid-column:1/-1;justify-self:start}
+  .cs-top h1,.cs-top .cs-note{grid-column:1}
+  .cs-product{grid-column:2;grid-row:2/span 2;align-self:center;margin:0}
+}
+@media(max-width:480px){.cs-product{gap:12px;padding:9px 14px 9px 9px}.cs-product img{width:46px;height:46px;border-radius:10px}.cs-product .cs-meta{font-size:13px}.cs-product .cs-meta div{gap:5px}}
