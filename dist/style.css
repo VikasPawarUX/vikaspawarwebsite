@@ -167,3 +167,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .site-logo .logo-back{transform-box:view-box;transform-origin:374.6px 394.4px}
 .dia-text p{max-width:none;text-wrap:balance}
 .dia-cta{margin-top:10px}
+.ux-feature p strong{font-family:var(--sans);font-size:.95em;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
