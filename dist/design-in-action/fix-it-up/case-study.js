@@ -34,10 +34,67 @@
     for (const other of protos) if (other !== el) pause(other, 'other');
   }
 
+  // ---------- the refined prototype's notes: each design principle named at the moment it is at work ----------
+  // Read-only: the page looks at the running game (its own ?debug switch exposes the state) and changes nothing in it.
+  // `when` is the moment itself, and the note stays at least long enough to read or for as long as the moment lasts.
+  // Each shows once per play, one at a time.
+  const NOTES = [
+    // the helping hand comes out to demonstrate the gesture
+    { name: 'Discoverability', text: 'Refined helping-hand guidance to show users how to interact.',
+      when: g => g.run.hintShown && !g.doc.getElementById('hand').classList.contains('off') },
+    // one screw done: the screwdriver goes on to the next by itself (the initial version had it picked up again for each)
+    { name: 'Time to value', text: 'Reduced unnecessary interactions and shortened animations to help users reach their desired outcome faster.',
+      when: g => g.run.step?.t === 'tool' && [1, g.run.total - 2].includes(g.run.done) },
+    // a part is in hand: rings light up where it goes
+    { name: 'Cognitive load', text: 'Added visual cues to help users understand what to do next.',
+      when: g => !!g.run.spotRings && [...g.doc.querySelectorAll('.slotring')].some(r => r.style.opacity === '1') },
+    // the camera moves in on the detail to work on
+    { name: 'Visual hierarchy', text: 'Improved camera movement and zoom to help users focus on what matters.',
+      when: g => !!g.run.step?.zoom && g.E.goal.ppu > g.E.view.ppu * 1.05 },
+  ];
+  const READ = 5, HOLD = 2.5;   // seconds a note stays up, and the least it gets before another moment may take its place
+  function watch(el, f) {
+    const s = S.get(el), box = document.createElement('div');
+    box.className = 'proto-note';
+    box.setAttribute('role', 'status');
+    $(el, '.proto-stage').append(box);
+    const left = new Set(NOTES);
+    let now = null, up = 0, last = 0, raf = 0, swap = 0;
+    const show = n => {
+      now = n; up = 0;
+      clearTimeout(swap);
+      const put = () => {
+        box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.8 12.4 2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong></strong><span></span></p>';
+        $(box, 'strong').textContent = n.name; $(box, 'span').textContent = n.text;
+        box.offsetWidth;   // the new words start faded out
+        box.classList.add('on');
+      };
+      if (box.classList.contains('on')) { box.classList.remove('on'); swap = setTimeout(put, 220); } else put();
+    };
+    const hide = () => { now = null; clearTimeout(swap); box.classList.remove('on'); };
+    const look = t => {
+      if (s.frame !== f) return;
+      raf = requestAnimationFrame(look);
+      const dt = Math.min(0.1, (t - last) / 1000); last = t;
+      if (s.paused || !s.ready || el.classList.contains('done')) { if (now && !s.paused) hide(); return; }
+      try {
+        const w = f.contentWindow, run = w.dbg?.runner;
+        if (!run) return;
+        const g = { run, E: w.E, doc: f.contentDocument };
+        if (now) up += dt;
+        // a moment that comes too soon after the last waits: it shows if it is still going on, or the next time it comes
+        if (!now || up > HOLD) for (const n of left) if (n.when(g)) { left.delete(n); show(n); break; }
+        if (now && up > READ && !now.when(g)) hide();
+      } catch (e) { cancelAnimationFrame(raf); hide(); }   // the notes are an extra: never in the way of the game
+    };
+    raf = requestAnimationFrame(look);
+    s.unwatch = () => { cancelAnimationFrame(raf); clearTimeout(swap); box.remove(); s.unwatch = null; };
+  }
+
   function start(el) {
     const s = S.get(el), v = el.dataset.version;
     const f = document.createElement('iframe');
-    f.src = BASE + v + '/';
+    f.src = BASE + v + '/' + (v === 'refined' ? '?debug' : '');
     f.title = (v === 'original' ? 'Initial' : 'Refined') + ' experience, interactive prototype';
     f.setAttribute('allow', 'autoplay');
     s.frame = f; s.paused = false; s.why = '';
@@ -51,11 +108,13 @@
     s.ready = false;
     veil(el, false);
     focusOn(el);
+    if (v === 'refined') watch(el, f);
     f.focus({ preventScroll: true });
   }
   function stop(el) {
     const s = S.get(el);
     if (!s.frame) return;
+    s.unwatch?.();
     send(el, 'dispose');
     const f = s.frame;
     s.frame = null; s.paused = false;
