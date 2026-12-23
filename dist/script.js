@@ -44,3 +44,12 @@ fetch('/featured-game.json').then(response => {
   const initial = games.find(game => game.id === selected) || games[0];
   apply(initial);
 }).catch(() => {});
+
+/* glasses and pencil doodle on the photo: hover with a mouse, tap on a touch screen */
+(() => {
+  const photo = document.querySelector('.avatar-play');
+  if (!photo) return;
+  photo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') photo.classList.add('is-on'); });
+  photo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') photo.classList.remove('is-on'); });
+  photo.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') photo.classList.toggle('is-on'); });
+})();
