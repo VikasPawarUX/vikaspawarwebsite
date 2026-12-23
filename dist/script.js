@@ -45,11 +45,32 @@ fetch('/featured-game.json').then(response => {
   apply(initial);
 }).catch(() => {});
 
-/* glasses and pencil doodle on the photo: hover with a mouse, tap on a touch screen */
+/* photo: headset and contact card, on hover with a mouse, on tap, or from the keyboard */
 (() => {
   const photo = document.querySelector('.avatar-play');
   if (!photo) return;
-  photo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') photo.classList.add('is-on'); });
-  photo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') photo.classList.remove('is-on'); });
-  photo.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') photo.classList.toggle('is-on'); });
+  const button = photo.querySelector('.avatar-button');
+  const phone = photo.querySelector('.tip-phone');
+  // put together here rather than written in the page, so simple spam bots don't pick the number up
+  const number = ['+65', '9244', '1058'];
+  phone.href = 'tel:' + number.join('');
+  phone.lastElementChild.textContent = number.join(' ');
+  phone.hidden = false;
+  let closing, pointer = '';
+  const show = on => {
+    clearTimeout(closing);
+    photo.classList.toggle('is-on', on);
+    button.setAttribute('aria-expanded', String(on));
+  };
+  photo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(true); });
+  photo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(closing); closing = setTimeout(show, 250, false); } });
+  button.addEventListener('pointerdown', e => { pointer = e.pointerType; });
+  button.addEventListener('click', () => { show(pointer === 'mouse' || !photo.classList.contains('is-on')); pointer = ''; });
+  photo.addEventListener('focusout', e => { if (e.relatedTarget && !photo.contains(e.relatedTarget)) show(false); });
+  document.addEventListener('pointerdown', e => { if (!photo.contains(e.target)) show(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !photo.classList.contains('is-on')) return;
+    if (photo.contains(document.activeElement)) button.focus();
+    show(false);
+  });
 })();
