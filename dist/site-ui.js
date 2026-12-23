@@ -22,3 +22,9 @@ const yearNode = document.getElementById('year'); if (yearNode) yearNode.textCon
   logo.addEventListener('focus', () => set(true));
   logo.addEventListener('blur', () => set(false));
 })();
+(() => {
+  const marks = document.querySelectorAll('.pen');
+  if (!marks.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const seen = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('pen-draw'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  marks.forEach(m => { m.classList.add('pen-wait'); seen.observe(m); });
+})();

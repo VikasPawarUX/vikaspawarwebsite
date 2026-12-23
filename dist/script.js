@@ -17,8 +17,8 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
   document.querySelectorAll('[data-filter]').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); }); render(button.dataset.filter);
 }));
 const clock = document.getElementById('singapore-time');
-function updateClock() { if (clock) { clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); clock.dateTime = new Date().toISOString(); } }
-updateClock(); setInterval(updateClock, 60000);
+function updateClock() { if (clock) { clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Singapore', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date()).replace(/\s/g, ' ').toLowerCase(); clock.dateTime = new Date().toISOString(); } }
+updateClock(); setInterval(updateClock, 5000);
 // Swap complete game details together after the next artwork is ready.
 fetch('/featured-game.json').then(response => {
   if (!response.ok) throw new Error('Featured games unavailable');
