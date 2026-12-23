@@ -3,3 +3,5 @@
 /* Match the redesigned portfolio while keeping the policy unchanged. */
 .privacy-layout{grid-template-columns:180px minmax(0,1fr);gap:35px}.privacy-content{font-size:15px;color:var(--muted)}.privacy-content>p:first-child{font-size:16px}.privacy-hero h1{font-size:58px;letter-spacing:-2px;font-weight:400}.privacy-content h2{font-size:25px;letter-spacing:-.7px;font-weight:500}.privacy-content h3{font-weight:500}.privacy-sidebar a:hover{color:var(--accent);border-color:var(--accent)}.privacy-content li::marker{color:var(--accent)}.privacy-hero .eyebrow{color:var(--muted)}@media(max-width:760px){.privacy-layout{grid-template-columns:1fr;gap:30px}.privacy-content{font-size:14px}.privacy-hero h1{font-size:47px}}
 .privacy-hero .privacy-back{display:block;width:max-content}.privacy-hero .eyebrow{display:block}
+
+/* pencil touches in the page title only; the policy text stays plain */.privacy-hero .pen-doodle svg{left:14px;bottom:.12em;width:.8em;height:.8em}.privacy-hero .pen-line svg{bottom:-.08em;height:.2em}

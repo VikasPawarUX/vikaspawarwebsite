@@ -157,3 +157,5 @@ html[data-theme="dark"] .g-strip-old{box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
   .cs-product .cs-meta div{gap:5px}
   .cs-product .cs-play{flex:1 0 100%;flex-direction:row;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
 }
+/* pencil circle on the refined metric: keep the number lined up with its label */.proto-metric .pen-circle{margin:0}
+.proto-metric .pen-circle svg{top:-4px;height:calc(100% + 1px)}
