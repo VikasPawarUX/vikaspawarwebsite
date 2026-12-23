@@ -169,3 +169,6 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .dia-cta{margin-top:10px}
 .ux-feature p strong{font-family:var(--sans);font-size:.95em;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
 /* role line under a project title */#work .ux-feature p.ux-role{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink);margin:0 0 10px}
+/* a project that follows a banner keeps the same gap as the others */#work>.top-banner+.ux-feature{margin-top:44px}
+/* a second project for the same company: one logo for both, close together, with the line running down beside them */#work>.same-company{margin-top:0;padding-top:16px}#work>.same-company>img{visibility:hidden}#work>article.ux-feature:has(+.same-company):before{bottom:0}#work>.same-company:before{content:"";position:absolute;left:calc(var(--logo)/2 - .5px);width:1px;top:0;bottom:0;background:var(--line);pointer-events:none}
+/* and a dot on that line marks where the second project starts (same dot as From Design to Production) */#work>.same-company:after{content:"";position:absolute;left:calc(var(--logo)/2 - 3.5px);top:27px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--paper);pointer-events:none}
