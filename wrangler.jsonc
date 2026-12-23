@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers settings. The domain is managed in the Cloudflare dashboard, so no routes are listed here.
+  "name": "broken-disk-e9e4",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses show dist/404.html, with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}
