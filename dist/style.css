@@ -168,3 +168,4 @@ html[data-theme="dark"] .game-card:nth-child(1){background:#fff2a0}html[data-the
 .dia-text p{max-width:none;text-wrap:balance}
 .dia-cta{margin-top:10px}
 .ux-feature p strong{font-family:var(--sans);font-size:.95em;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+/* role line under a project title */#work .ux-feature p.ux-role{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink);margin:0 0 10px}
