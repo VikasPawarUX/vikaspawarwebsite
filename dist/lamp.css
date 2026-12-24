@@ -1,0 +1,16 @@
+/* Dark mode on the homepage: a lamp drops from the top and lights the middle of the screen; the rest is dim, not hidden. */
+.lamp-dark,.lamp{position:fixed;pointer-events:none;opacity:0;visibility:hidden}
+.lamp-dark{--lift:45vh;z-index:50;left:-15vw;width:130vw;top:calc(var(--lift)*-1);height:calc(100vh + var(--lift) + 25vh);transform-origin:50% var(--lift);transform:translateY(var(--lamp-low,0px)) rotate(var(--lamp-swing,0deg));
+background:radial-gradient(ellipse max(46vw,540px) 56vh at 50% calc(var(--lift) + 47vh),rgba(255,205,120,.085) 0,rgba(255,205,120,.05) 45%,rgba(9,9,7,.12) 70%,rgba(9,9,7,.62) 88%,rgba(9,9,7,.9) 108%);transition:opacity .25s,visibility 0s .25s}
+.lamp{z-index:51;top:0;left:50%;width:96px;height:92px;margin-left:-48px;transform-origin:50% 0;transform:translateY(-130%);transition:transform .3s ease-in,opacity 0s .3s,visibility 0s .3s}
+.lamp button{position:absolute;inset:0;transition:height .45s;padding:0;border:0;background:none;transform-origin:50% 0;transform:rotate(var(--lamp-swing,0deg))}
+.lamp svg{display:block;width:100%;height:100%;overflow:visible}
+/* same pencil line as the doodles; the shade is filled with the page colour so text passes behind it */.lamp path{fill:none;stroke:var(--pen);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lamp .lamp-cord{stroke:var(--muted);stroke-width:1.6}.lamp .lamp-shade{fill:var(--paper)}.lamp .lamp-bulb{fill:#ffe3a1;stroke:#ffe3a1;filter:drop-shadow(0 2px 8px #ffcf7099)}/* once you scroll, the lamp pulls up and shrinks so it covers less of the page */.lamp svg{transform-origin:50% 0;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}.lamp-up button{height:52px}.lamp-up svg{height:92px;transform:translateY(-14px) scale(.68)}.lamp button:hover .lamp-shade{fill:#2a2822}
+html[data-theme="dark"] .lamp{opacity:1;visibility:visible;transform:none;transition:transform .75s cubic-bezier(.3,1.45,.5,1)}
+html[data-theme="dark"] .lamp button{pointer-events:auto}
+html[data-theme="dark"] .lamp-dark{opacity:1;visibility:visible;transition:none;animation:lamp-on .55s .6s both}
+@keyframes lamp-on{0%{opacity:0}25%{opacity:.8}40%{opacity:.25}100%{opacity:1}}
+html[data-theme="dark"] .header .theme-toggle{z-index:52}
+@media(max-width:700px){.lamp-up button{height:44px}.lamp-up svg{height:62px;transform:translateY(-8px) scale(.8)}.lamp{left:59%;width:60px;height:62px;margin-left:-30px}.lamp-dark{background:radial-gradient(ellipse 112vw 55vh at 50% calc(var(--lift) + 47vh),rgba(255,205,120,.085) 0,rgba(255,205,120,.05) 45%,rgba(9,9,7,.1) 72%,rgba(9,9,7,.6) 90%,rgba(9,9,7,.9) 110%)}}
+@media(prefers-reduced-motion:reduce){.lamp,html[data-theme="dark"] .lamp,.lamp svg{transition:none}html[data-theme="dark"] .lamp-dark{animation:none}}
+@media(prefers-contrast:more),(forced-colors:active),print{.lamp,.lamp-dark{display:none}}
