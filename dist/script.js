@@ -45,7 +45,7 @@ fetch('/featured-game.json').then(response => {
   apply(initial);
 }).catch(() => {});
 
-/* photo: headset and contact card, on hover with a mouse, on tap, or from the keyboard */
+/* photo: contact card, on hover with a mouse, on tap, or from the keyboard */
 (() => {
   const photo = document.querySelector('.avatar-play');
   if (!photo) return;
