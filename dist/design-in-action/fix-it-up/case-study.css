@@ -7,15 +7,6 @@
 .cs-top{max-width:1060px;margin-bottom:26px}
 .cs-top .cs-back{margin-bottom:28px}
 .cs-top h1{font-family:var(--sans);font-size:40px;font-weight:700;letter-spacing:-1.4px;line-height:1.1;margin:0 0 8px}
-.cs-meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0;font-family:var(--sans);font-size:13px;line-height:1.5}
-.cs-meta div{display:flex;gap:8px}
-/* the homepage banner's "On Poki · Play Now" group, reused as is */
-.cs-play{margin-left:auto}
-/* on the dark page (the homepage banner keeps a white bar) the navy Poki mark turns light */
-html[data-theme="dark"] .cs-play .player-platform{color:var(--muted)}
-html[data-theme="dark"] .cs-play .player-platform img{filter:brightness(0) invert(.92)}
-.cs-meta dt{color:var(--muted)}
-.cs-meta dd{margin:0;color:var(--ink);font-weight:500}
 
 .cs-h2{font-family:var(--sans);font-size:28px;font-weight:700;letter-spacing:-.8px;line-height:1.25;margin:0 0 10px}
 .cs-note{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--muted);margin:0;max-width:620px}
@@ -142,20 +133,7 @@ html[data-theme="dark"] .g-strip-old{box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
 }
 /* closing statement: the four steps after the colon a touch smaller */
 .cs-approach-steps{display:block;margin-top:4px;font-size:.86em;line-height:1.5;color:var(--muted)}
-/* product banner: full width at the end of the story, Poki button on the right */
-.cs-product{display:flex;align-items:center;gap:16px;margin-top:34px;padding:14px 16px 14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
-.cs-product>img{flex:none;width:60px;height:60px;border-radius:13px}
-.cs-product .cs-meta{flex-direction:column;flex-wrap:nowrap;gap:4px;font-size:14px;line-height:1.45}
-.cs-product .cs-meta div{gap:6px}
-.cs-product .cs-meta dt{white-space:nowrap}
-.cs-product .cs-meta dt:after{content:":"}
+/* product banner: its card styles are in /style.css, shared with the homepage */
 .cs-product+.cs-footnote{margin-top:14px}
-@media(max-width:700px){
-  .cs-product{flex-wrap:wrap;gap:12px;padding:12px}
-  .cs-product>img{width:48px;height:48px;border-radius:11px}
-  .cs-product .cs-meta{flex:1;min-width:0;font-size:13px}
-  .cs-product .cs-meta div{gap:5px}
-  .cs-product .cs-play{flex:1 0 100%;flex-direction:row;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
-}
 /* pencil circle on the refined metric: keep the number lined up with its label */.proto-metric .pen-circle{margin:0}
 .proto-metric .pen-circle svg{top:-4px;height:calc(100% + 1px)}
