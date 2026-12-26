@@ -205,5 +205,5 @@ html[data-theme="dark"] .cs-play .player-platform img{filter:brightness(0) inver
   .cs-product .cs-play{flex:1 0 100%;flex-direction:row;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
 }
 /* small label above it, same style as "Always learning" */
-#design-in-action .also-on{margin:76px 0 12px;font-size:10px;line-height:1.8;color:var(--muted)}
+#design-in-action .also-on{margin:104px 0 12px;font-size:10px;line-height:1.8;color:var(--muted)}
 #design-in-action .cs-product{margin-top:0}
