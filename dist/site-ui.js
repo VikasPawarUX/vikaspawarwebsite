@@ -1,8 +1,8 @@
 'use strict';
 const toggle = document.querySelector('.theme-toggle');
-function syncThemeButton() { if (!toggle) return; const dark = document.documentElement.dataset.theme === 'dark'; toggle.setAttribute('aria-checked', String(dark)); }
+function syncThemeButton() { if (!toggle) return; const dark = document.documentElement.dataset.theme === 'dark'; toggle.title = dark ? 'Light mode' : 'Dark mode'; toggle.setAttribute('aria-label', toggle.title); }
 syncThemeButton();
-// The light switch clicks: a tiny tick, then the lever landing. Made here instead of loading a file; "off" is a little lower than "on".
+// The dark mode button clicks like a light switch: a tiny tick, then the lever landing. Made here instead of loading a file; "off" is a little lower than "on".
 let audio;
 function switchClick(ctx, on) {
   const start = ctx.currentTime + .005;
