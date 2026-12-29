@@ -74,3 +74,20 @@ fetch('/featured-game.json').then(response => {
     show(false);
   });
 })();
+
+/* Looping game clips: fetched and played only while on screen, and left as a still picture for anyone who prefers less motion.
+   The file is fetched whole, because Safari refuses to play a video from a server that cannot send it in parts, and this one cannot. */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('video[data-loop]').forEach(clip => {
+    let seen = false, ready;
+    const load = () => ready ||= fetch(clip.dataset.loop).then(answer => { if (!answer.ok) throw new Error('Clip unavailable'); return answer.blob(); }).then(file => { clip.src = URL.createObjectURL(file); });
+    const sync = () => {
+      if (!seen || calm.matches) { clip.pause(); return; }
+      load().then(() => { if (seen && !calm.matches) return clip.play(); }).catch(() => {});
+    };
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: .25 }).observe(clip);
+    calm.addEventListener('change', sync);
+  });
+})();
